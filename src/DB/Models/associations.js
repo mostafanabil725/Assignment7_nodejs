@@ -1,0 +1,14 @@
+import { UserModel } from './user.model.js';
+import { PostModel } from './post.model.js';
+import { CommentModel } from './comment.model.js';
+
+UserModel.hasMany(PostModel, { foreignKey: 'userId', onDelete: 'CASCADE' });
+PostModel.belongsTo(UserModel, { foreignKey: 'userId' });
+
+PostModel.hasMany(CommentModel, { foreignKey: 'postId', onDelete: 'CASCADE' });
+CommentModel.belongsTo(PostModel, { foreignKey: 'postId' });
+
+UserModel.hasMany(CommentModel, { foreignKey: 'userId', onDelete: 'CASCADE' });
+CommentModel.belongsTo(UserModel, { foreignKey: 'userId' });
+
+console.log('Associations initialized successfully');
